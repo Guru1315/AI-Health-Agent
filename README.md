@@ -21,18 +21,22 @@ Create a Gemini API key at https://aistudio.google.com/apikey. The app does not 
 ```bash
 git clone https://github.com/Guru1315/AI-Health-Agent.git
 cd AI-Health-Agent
-pip install -r "requirements (health).txt"
+pip install -r "requirements (health).txt" google-genai
 streamlit run health_agent.py
 ```
 
-The requirements file has spaces and brackets in its name, so keep the quotes around it. Streamlit opens the app in your browser (usually http://localhost:8501).
+The requirements file has spaces and brackets in its name, so keep the quotes around it. `google-genai` is added by hand because Agno's Gemini model needs it and the requirements file does not list it.
+
+**Before the first run,** open `health_agent.py`, find `gemini-3.6-flash-preview-05-20` and change it to `gemini-3.6-flash`. Google's model page lists only the second name, so the first one is likely to give a "model not found" error.
+
+Streamlit opens the app in your browser (usually http://localhost:8501).
 
 ## How to use it
 
 1. Paste your Gemini API key into the **API Configuration** box in the sidebar.
 2. Fill in your profile. The number fields start at their lowest allowed value, so set age, height and weight before generating.
 3. Click **Generate My Personalized Plan**. Both agents run, one after the other, and the plans appear in two panels.
-4. Type a question under **Questions about your plan?** and click **Get Answer**. Questions and answers stack up under **Q&A History**.
+4. Type a question under **Questions about your plan?** and click **Get Answer**. Questions and answers stack up under **Q&A History**. The two plan panels are only drawn right after you generate them, so copy anything you want to keep before you ask a question. The app still remembers the plans when it answers.
 
 ### Profile options
 
@@ -70,7 +74,8 @@ So the "Why this plan works" text will not change even if you pick, say, Keto or
 |---|---|---|
 | streamlit | 1.40.2 | The web interface |
 | agno | 2.2.10 or newer | The agents (`Agent`, `Gemini` model wrapper) |
-| google-generativeai | 0.8.3 | Listed in the requirements file, but not imported directly by `health_agent.py` |
+| google-genai | any recent version | Google's client library, which Agno's `Gemini` model needs. Not in the requirements file yet |
+| google-generativeai | 0.8.3 | Google's older library. Listed in the requirements file, but the app does not use it |
 
 ## Project structure
 
@@ -82,7 +87,11 @@ README.md                This file
 
 ## Notes and limits
 
-- The model is set in one place in `health_agent.py`, as `gemini-3.6-flash-preview-05-20`. Preview model names can be retired. If you get a model error, change that ID to one your key can use.
+- The model is set in one place in `health_agent.py`. If you get a model error, change that ID to one your key can use.
 - The Q&A agent is created with `debug_mode=True`, so extra debugging output is written to the terminal where Streamlit is running.
 - No tests, and no handling of conditions such as pregnancy, allergies, injuries or medication. The dietary preference is a single choice, so you cannot combine, for example, Vegetarian and Gluten Free.
 - Never commit your API key. The app asks for it in the browser, so it does not need to live in the code.
+
+## Credit
+
+The app code closely follows the [AI Health & Fitness Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_health_fitness_agent) example in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0.
