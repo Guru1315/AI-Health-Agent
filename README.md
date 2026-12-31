@@ -94,4 +94,4 @@ README.md                This file
 
 ## Credit
 
-The app code closely follows the [AI Health & Fitness Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_health_fitness_agent) example in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0.
+`health_agent.py` and `requirements (health).txt` come from the [AI Health & Fitness Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_health_fitness_agent) example, as it was in October 2026, in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0. The model ID in `health_agent.py` was changed here; the rest of the code is the same. That license covers those two files only, and a copy of it is in [`third_party/awesome-llm-apps/LICENSE`](third_party/awesome-llm-apps/LICENSE).

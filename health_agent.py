@@ -1,3 +1,8 @@
+# Modified copy of health_agent.py from awesome-llm-apps by Shubham Saboo
+# (https://github.com/Shubhamsaboo/awesome-llm-apps), Apache License 2.0.
+# Changed by Guru1315: the Gemini model ID is different from the original.
+# License text: third_party/awesome-llm-apps/LICENSE
+
 import streamlit as st
 from agno.agent import Agent
 from agno.run.agent import RunOutput
